@@ -60,6 +60,18 @@ app.delete('/api/multimedia/:id', async (req, res) => {
   }
 });
 
+// UPDATE: Modificar un elemento multimedia existente por su ID
+app.put('/api/multimedia/:id', async (req, res) => {
+  try {
+    const id = req.params.id;
+    // { new: true } hace que Mongoose nos devuelva el documento ya modificado
+    const elementoActualizado = await Multimedia.findByIdAndUpdate(id, req.body, { new: true });
+    res.json({ mensaje: "¡Elemento multimedia actualizado con éxito!", elementoActualizado });
+  } catch (error) {
+    res.status(500).json({ mensaje: "Error al actualizar el elemento multimedia", error });
+  }
+});
+
 // Configuración del Puerto para Render
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
